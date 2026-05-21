@@ -1,0 +1,276 @@
+Untitled-1.html<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para alguien especial... 💜</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* FONDO MORADO LINDO Y ELEGANTE */
+      background: linear-gradient(135deg, #2b1055, #592693);
+      position: relative;
+      overflow: hidden; 
+    }
+
+    /* Contenedor principal con el contorno morado */
+    .container {
+      display: none;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      gap: 20px;
+      width: 90%;
+      max-width: 450px;
+      margin: 20px;
+      padding: 35px 25px;
+      background: rgba(255, 255, 255, 0.92); /* Fondo claro traslúcido para excelente contraste */
+      border-radius: 20px;
+      border: 4px solid #b76eff; /* CONTORNO MORADO LLAMATIVO */
+      box-shadow: 0 0 25px rgba(183, 110, 255, 0.7); /* Brillo morado */
+      z-index: 5;
+    }
+
+    .container.active {
+      display: flex;
+    }
+
+    .container img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      border-radius: 15px;
+    }
+
+    .container h1 {
+      color: #4a0082; /* Texto morado oscuro */
+      font-size: 2rem;
+    }
+
+    .container p {
+      color: #333;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    .btn button, .btn-link {
+      color: #fff;
+      background: #9b5de5; /* Botones morados */
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(155, 93, 229, 0.4);
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.2s;
+      text-decoration: none; /* Quita el subrayado de los links */
+      display: inline-block;
+    }
+
+    .btn button:hover, .btn-link:hover {
+      transform: scale(1.05);
+      background: #8040c1;
+    }
+
+    /* Estilo para la lista de enlaces finales */
+    .links-finales {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    /* Estilo diferente para el botón de volver atrás */
+    .btn .btn-volver {
+      background: #555;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .btn .btn-volver:hover {
+      background: #333;
+    }
+
+    /* Estilos para los corazones cayendo */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="musica" src="assets\Alejandro Fernández - Me Dediqué a Perderte (Letra).mp3" loop></audio>
+
+  <div class="container active" id="p1">
+    <img src="https://media.tenor.com/9Ns8M_G13a8AAAAM/peachcat-cuddle.gif" alt="Osito" />
+    <h1>¿Tu de verdad me extrañas o ya me olvidaste? 🥺 pd: tomate tu tiempo mientras me ahogo en esta musica xd</h1>
+    <p>Sé que es mucha insistencia pero... de verdad hice todo esto porque...  Te amo</p>
+    <div class="btn">
+      <button onclick="avanzar(2)">Sí, de verdad lo hago</button>
+      <button onclick="irASeguro(1)">No, ya no quiero saber nada de ti</button>
+    </div>
+  </div>
+
+  <div class="container" id="p2">
+    <img src="https://i.pinimg.com/originals/d5/79/aa/d579aa6558775ef99a765fab7b6088e0.gif" alt="Osito triste" />
+    <h1>Sabías que te extraño y mucho?💜 pero tambien te amo y lo sigo haciendo todos los dias, ¿tu me amas? ❤‍🩹</h1>
+    <p>No me gusta estar distanciado de vos ni un solo día y es mi verdad. Eres mi media naranja en este mundo lo eres todo para mí.</p>
+    <div class="btn">
+      <button onclick="avanzar(3)">si, lo hago ❤‍🩹</button>
+      <button onclick="irASeguro(2)">No, ya no me interesas</button>
+    </div>
+  </div>
+
+  <div class="container" id="p3">
+    <img src="https://25.media.tumblr.com/tumblr_me2zh2hfjf1rm1v5ho1_500.gif" alt="Por favor" />
+    <h1>Todos los dias te amo y me duele que seas fria conmigo, no sabes cuanto llore por eso y mucho mas jajaja. ¿Crees en las segundas oportunidades? 🩹</h1>
+    <p>¿Podemos borrar los malos entendidos y empezar de cero, con una sonrisa?</p>
+    <div class="btn">
+      <button onclick="avanzar(4)">si las creo...</button>
+      <button onclick="irASeguro(3)">no las creo...</button>
+    </div>
+  </div>
+
+  <div class="container" id="p4">
+    <img src="https://i.pinimg.com/originals/4a/1f/ba/4a1fba9309bfa78d49a7ae3d0f120891.gif" alt="Abrazo pedido" />
+    <h1>Yo si las creo... y pienso que tu tambien, por ti esperaria dias, semanas, años, siglos y milenios 🌟 ¿Podemos hablar aunque no este respetando tu decision de no molestarte? 🥰</h1>
+    <p>Prometo no joderte mas si ya no quieres esto y entendere que no quieras saber nada mas de mi despues de todo... pero quiero buscarte nada mas tenga la posibilidad... 💔</p>
+    <div class="btn">
+      <button onclick="irAlFinal()"> lo hare!!</button>
+      <button id="btnNoTramposo">Muerete, ni loca. ya me consegui otro!!!</button>
+    </div>
+  </div>
+
+  <div class="container" id="pantalla-seguro">
+    <img src="https://i.pinimg.com/originals/f2/86/62/f28662598b195d3ba1ffd9841198725c.gif" alt="Llorando" />
+    <h1>¿De verdad estás segura? 💔</h1>
+    <p>Pensalo un poco... solo un poco... No me dejes con el corazon puesto en esto...💔</p>
+    <div class="btn">
+      <button class="btn-volver" onclick="regresar()">Bueno, lo pienso bien (Regresa)</button>
+    </div>
+  </div>
+
+  <div class="container" id="pantalla-final">
+    <img src="https://gifdb.com/images/high/sad-anime-kirito-asuna-34wi2e8kb83empgd.gif" alt="Abrazo feliz" />
+    <h1>¡Gracias y perdon por todo esto! ❤️💜</h1>
+    <p style="margin-bottom: 10px;">Me hacés muy feliz y Quiero que sepas que quiero dejar las diferencias y lo malo atras, siempre esa cualidad tuya de arreglar las cosas. Es algo que ahora lo veo y amo esa parte de ti y el resto en general ❤️💜<strong> te amo</strong></p>
+    <p>¡Te ganaste esto! Elige cada camino en orden si de verdad quieres saber lo que hay en mi corazon ahora... entendere si no lo quieres pero por lo menos... al menos... dejame decirte que... yo no quiero nadie mas en mi vida como te tuve a ti ❤‍🩹✨</p>
+    
+    <div class="links-finales">
+      <a href="https://funcionaaa-ptum.vercel.app/">🎁 Lo que te daria si tuviera poderes</a>
+      <a href="https://lluvia-six.vercel.app/" class="btn-link">🎵 Lo especial que eres en este mundo ❤️💜</a>
+      <a href="https://lo-que-siento-hoy-y-ma-ana-y-el-res.vercel.app/" class="btn-link">💌 Te perdi y me perdi yo mismo 💔</a>
+    </div>
+  </div>
+
+  <script>
+    let preguntaActual = 1;
+    let musicaIniciada = false;
+
+    // Función para activar la música al primer clic de cualquier botón
+    function activarMusica() {
+      if (!musicaIniciada) {
+        const audio = document.getElementById('musica');
+        audio.play().catch(err => console.log("Error al reproducir audio:", err));
+        musicaIniciada = true;
+      }
+    }
+
+    // Escuchar clics en el documento para asegurar que la música suene
+    document.addEventListener('click', activarMusica);
+
+    // Avanzar a la siguiente pregunta
+    function avanzar(siguiente) {
+      document.getElementById(`p${preguntaActual}`).classList.remove('active');
+      preguntaActual = siguiente;
+      document.getElementById(`p${preguntaActual}`).classList.add('active');
+    }
+
+    // Ir a la pantalla de "¿Estás segura?"
+    function irASeguro(origen) {
+      document.getElementById(`p${origen}`).classList.remove('active');
+      document.getElementById('pantalla-seguro').classList.add('active');
+    }
+
+    // Regresar de la pantalla seguro a la pregunta donde se quedó
+    function regresar() {
+      document.getElementById('pantalla-seguro').classList.remove('active');
+      document.getElementById(`p${preguntaActual}`).classList.add('active');
+    }
+
+    // Ir a la pantalla de éxito total
+    function irAlFinal() {
+      document.getElementById(`p${preguntaActual}`).classList.remove('active');
+      document.getElementById('pantalla-final').classList.add('active');
+    }
+
+    // Lógica para que el botón "No" de la cuarta pregunta se escape
+    const btnNoTramposo = document.getElementById('btnNoTramposo');
+    btnNoTramposo.addEventListener('mouseover', () => {
+      activarMusica(); // Por si las dudas pasa el mouse antes de cliquear
+      const maxX = window.innerWidth - btnNoTramposo.offsetWidth;
+      const maxY = window.innerHeight - btnNoTramposo.offsetHeight;
+      
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+      
+      btnNoTramposo.style.position = 'absolute';
+      btnNoTramposo.style.left = `${randomX}px`;
+      btnNoTramposo.style.top = `${randomY}px`;
+    });
+
+    // Generador de lluvia de corazones morados y rosas
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      
+      // Alterna entre corazones morados y rosas
+      const modelos = ['💜', '💖', '🔮', '❤️'];
+      heart.innerHTML = modelos[Math.floor(Math.random() * modelos.length)];
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 2 + 's'; // Entre 2 y 5 segundos
+      heart.style.fontSize = Math.random() * 18 + 12 + 'px'; // Tamaños variados
+      
+      document.body.appendChild(heart);
+      
+      // Borrar el corazón una vez que termine de caer
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }, 250); // Genera un corazón cada 250 milisegundos
+  </script>
+</body>
+</html>
